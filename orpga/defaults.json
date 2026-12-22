@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "config": {
+    "target_module": "joint_solver",
+    "target_config": {
+      "deep_search_policy": "six_starts",
+      "terminal_refinement": false,
+      "review_groups": false,
+      "solver_config": {
+        "supply": "CPD_NATIVE",
+        "search_arm": "conflict_guided",
+        "model_options": {
+          "combo": "010",
+          "kappa": 0.5,
+          "eta_w": 0.15
+        },
+        "distribution": "t4",
+        "identifiability_hold": false,
+        "opp_multiplier": 2.0
+      },
+      "fit_options": {
+        "fitter": "ransac"
+      }
+    }
+  }
+}

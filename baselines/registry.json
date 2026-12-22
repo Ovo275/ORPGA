@@ -1,0 +1,300 @@
+{
+  "reference": "ORPGA benchmark comparison settings",
+  "counts": "Main 2933 and repeat 720 are separate. Extra GREEDA repetitions and the CPD front end are not extra per-window methods.",
+  "unit": "one window except CPD_AFFINE, which is one ordered view pair",
+  "scope": "Baseline adapters and project implementations only. External sources, raw results, licensed binaries and images are excluded.",
+  "methods": {
+    "MPT": {
+      "version": "MPT_MCF_PS",
+      "entry": "mpt.py",
+      "reference": "https://github.com/LPMP/LPMP",
+      "upstream_revision_or_origin": "3bd1f2735be943d874d44e155ccc79e79f55c741",
+      "options": {
+        "binary": "multigraph_matching_tightening_mcf",
+        "binary_sha256": "d52a001d972dfe48a3abd67e9038509d48765df98a57533e6fc1929342a51887",
+        "lpmp_rounding": "MCF_PS",
+        "solver_flags": [
+          "--standardReparametrization",
+          "uniform",
+          "--roundingReparametrization",
+          "uniform:0.5",
+          "--tightenReparametrization",
+          "uniform:0.5",
+          "--tightenInterval",
+          "50",
+          "--tightenIteration",
+          "300",
+          "--tightenConstraintsPercentage",
+          "0.05",
+          "--mcfReparametrization",
+          "--primalComputationStart",
+          "1",
+          "--primalComputationInterval",
+          "50",
+          "-v",
+          "2",
+          "--lowerBoundComputationInterval",
+          "10",
+          "--tighten",
+          "--multigraphMatchingOutputFormat",
+          "matching",
+          "--multigraphMatchingRoundingMethod",
+          "MCF_PS"
+        ],
+        "native_success_exit": 1,
+        "seed_role": "run identifier only"
+      },
+      "eligible": 3653,
+      "valid": 3649,
+      "failed": 4,
+      "availability": "LPMP binary and recursive upstream source tree required",
+      "original_source_sha256": "df8d095709e50b152fbde2a4a75d8dab656dcda6bc15bd318a1c5af7d39e0639",
+      "seed_or_marker": "2026111831"
+    },
+    "GREEDA": {
+      "version": "GREEDA",
+      "entry": "greeda.py",
+      "reference": "https://github.com/vislearn/multi-matching-optimization",
+      "upstream_revision_or_origin": "pylibmgm 1.1.3",
+      "options": {
+        "order": "random",
+        "ordering_rng": "C++ std::random_device",
+        "mpopt_seed": 42,
+        "threads": 1,
+        "greedy_generations": 10,
+        "batch_size": 10,
+        "max_batches": 10,
+        "k": 100000,
+        "seed_role": "repeat marker",
+        "native_extension_sha256": "7477b61456f1e20e0314ea1ed3c1dd56fa25a3faaf39831c1dd69936a368234e"
+      },
+      "eligible": 3653,
+      "valid": 3653,
+      "failed": 0,
+      "availability": "Install the specific Linux wheel separately",
+      "original_source_sha256": "a384387580cf5e794497fcf8855d07dba570f773893b119367a5b4acf4580c04",
+      "seed_or_marker": "1"
+    },
+    "KWISE": {
+      "version": "KWISE_MGM",
+      "entry": "kwise.py",
+      "reference": "https://doi.org/10.1049/ipr2.13285",
+      "upstream_revision_or_origin": "independent",
+      "options": {
+        "k": 3,
+        "edge_sigma_multiplier": 0.1,
+        "rrwm_alpha": 0.2,
+        "pygmtools_alpha_argument": 0.8,
+        "rrwm_beta": 30,
+        "rrwm_iterations": 100,
+        "sinkhorn_iterations": 20,
+        "comparison_relative_tie": 1e-13,
+        "dense_workspace_bytes": 536870912,
+        "seed_role": "run identifier only",
+        "pygmtools": "0.6.0",
+        "backend": "numpy"
+      },
+      "eligible": 3015,
+      "valid": 3015,
+      "failed": 0,
+      "availability": "Install pygmtools 0.6.0 separately",
+      "original_source_sha256": "4bb805cbaadb15d122ef06c11294bab6d9380ddc19b96349861b2ac96e20b089",
+      "seed_or_marker": "2026112401"
+    },
+    "NMGM": {
+      "version": "NMGM",
+      "entry": "nmgm.py",
+      "reference": "https://doi.org/10.1016/j.patcog.2026.114748",
+      "upstream_revision_or_origin": "independent",
+      "options": {
+        "alpha0": 1,
+        "alpha_step": 0.9,
+        "objective": "normalized",
+        "continuous_iteration_cap": 1000,
+        "relative_tolerance": 1e-06,
+        "division_floor": 1e-15,
+        "maximum_inner_passes": 100,
+        "maximum_outer_rounds": 100,
+        "block_rule": "mutual",
+        "merge_selector": "row or column maximum union with greedy exclusion",
+        "singleton_soft": "rowmax",
+        "accept_tolerance": 0.0,
+        "merge_rule": "paper_no_objective_gate",
+        "seed_role": "run identifier only"
+      },
+      "eligible": 3653,
+      "valid": 3643,
+      "failed": 10,
+      "availability": "Project solver included",
+      "original_source_sha256": "6041cb609e20963d3213068b8cf60514bdb3ae947ff643e27d91542dc86bd1d3",
+      "seed_or_marker": "2026111831"
+    },
+    "TMM": {
+      "version": "TMM_2D",
+      "entry": "tmm.py",
+      "reference": "https://doi.org/10.1016/j.media.2017.11.012",
+      "upstream_revision_or_origin": "independent",
+      "options": {
+        "max_iterations": 300,
+        "relative_mean_shape_tol": 0.001,
+        "nu_initial": 3,
+        "initial_nu_bracket": [
+          0.1,
+          100
+        ],
+        "threshold": 0.5,
+        "comparison": "strictly greater",
+        "seed_role": "kmeans++"
+      },
+      "eligible": 3647,
+      "valid": 3647,
+      "failed": 0,
+      "availability": "Project solver included",
+      "original_source_sha256": "47d2306a4761c3ce59f58524b6da08016903610f4012650d1329bcda5308d886",
+      "seed_or_marker": "2026111831"
+    },
+    "FMGM": {
+      "version": "FMGM_RECTANGULAR",
+      "entry": "fmgm_iteration_probe.m + fmgm_terminal.py",
+      "reference": "https://github.com/shinyypig/fmgm",
+      "upstream_revision_or_origin": "58b8708c8c57afb5033a8929b79e78807ffd0837",
+      "options": {
+        "mode": "paper",
+        "reference": "minimum view by full residual",
+        "k": 3,
+        "backend": "GNU Octave 10.3",
+        "pair_cap": 100,
+        "block_cap": 100,
+        "balance_cap": 100,
+        "outer_phase_cap": 100,
+        "pair_tolerance": 0.0001,
+        "block_tolerance": 0.001,
+        "balance_tolerance": 1e-05,
+        "terminal": "finite valid prediction at fixed budget or tolerance",
+        "author_utilities": {
+          "construct_graph.m": "0f034ef437b6a6d5d940300b0ee2bcf65b850e6b5888bb373131eb8634a0efd8",
+          "gen_edges.m": "e7da9950ea4b2e34392f9ba507e763318996d7196ca5967fc2a5ffa72986f470",
+          "extra_features.m": "c1767642095b4bdc486a7da1b97a81c8dadabdda7d0efc44fc089f9d3b5f355d",
+          "factorized.m": "0e29ff2fd6df0264b03f815db91a1dcee3e5fee0b32591d47667c0e5ea920f4b",
+          "similarity_gen.m": "e70f9e24225b8d838b815610ee62f94608347c8e0394df74cd80854d6f267707",
+          "lap_solver.m": "fb137fc4eca1a1802fb0080daaa4772c44b77192ec10bba19497bd9dcba79273",
+          "munkres.m": "a7586edc7cd419e727594e0c9a392214cd4466fefb101cea62e65e96cb7bda77"
+        },
+        "pdist2_compat_sha256": "3a43c4ba616ab7ef3d5fbe7963f87ecdaaed3ae4645102e0b6f0ed6cf57652c1"
+      },
+      "eligible": 3566,
+      "valid": 3566,
+      "failed": 0,
+      "availability": "Author utilities and compatible Octave support required",
+      "original_source_sha256": "4a5275e84340ec940533dee5e4f1a32dbaa5530f5a5bed6eb51fac006dad2c2d",
+      "seed_or_marker": "2026111831"
+    },
+    "CPD_AFFINE": {
+      "version": "CPD_2.1_affine",
+      "entry": null,
+      "reference": "https://doi.org/10.1109/TPAMI.2010.46",
+      "upstream_revision_or_origin": "b6c7f3fcc394b9d01a9dd9454c60a2634ba84fe9",
+      "options": {
+        "implementation": "NumPy translation of CPD 2.1",
+        "normalization": "per-view RMS",
+        "outliers": 0.1,
+        "max_iterations": 150,
+        "tolerance": 1e-05,
+        "fgt": false,
+        "optional_correspondence": true,
+        "sigma2_floor": "10 * machine epsilon",
+        "pair_orientation": "lower index fixed, higher index moving",
+        "seed_role": "run identifier only"
+      },
+      "eligible": 27530,
+      "valid": 27530,
+      "failed": 0,
+      "availability": "CPD 2.1 posterior files must be supplied separately.",
+      "original_source_sha256": "10a4da9f449ea673351f0c23b718b8325412b8f6eeb979804298c645c266414b",
+      "seed_or_marker": "2026111831"
+    },
+    "CPD_CLEAR": {
+      "version": "CPD_CLEAR",
+      "entry": "cpd_clear_readout.py",
+      "reference": "https://github.com/mit-acl/clear",
+      "upstream_revision_or_origin": "ead007b5f1195efd637d8143ef33cb9963fa4378",
+      "options": {
+        "ordered_pair_frontend": "CPD_AFFINE",
+        "threshold": 0.5,
+        "criterion": "strictly greater",
+        "self_blocks": "identity",
+        "unavailable_pair": "zero",
+        "numObj": null,
+        "upstream_sources": {
+          "CLEAR.py": "ead4063418f7ebccfc860befd41e7e669bcb97e931f3e5c844484c3fa935ec64",
+          "util.py": "f9f55cd504943dfe31ca5c249befa2596939a1af363984e928ab76a19bc37a78"
+        }
+      },
+      "eligible": 3644,
+      "valid": 3644,
+      "failed": 0,
+      "availability": "Requires authorized CPD posterior bundle and the external CLEAR_Python directory",
+      "original_source_sha256": "12f1411457213bef89f79ef78b09e3363cfc49b2fcd7986a454f716f569b0941",
+      "seed_or_marker": "2026111831"
+    }
+  },
+  "files": {
+    "cpd_clear_readout.py": {
+      "sha256": "d9d8abe36fa57cedd31a82abfd26c25a1103125d721233bad03b39940dba5ccc"
+    },
+    "FMGM-MIT.txt": {
+      "sha256": "f0819916bd3e349078918a4a000514ef66b9164811709af0a8f3f1e6753abb10"
+    },
+    "fmgm_iteration_probe.m": {
+      "sha256": "3410a60c78d1db189a4e040cdee825695ce63dd3f88140d0dcd95aeddbd0513e"
+    },
+    "fmgm_terminal.py": {
+      "sha256": "5de07f26dd402b65b197ec7b85c8e2cd6ea3671fcf7f5917ad1637ceb7dde22c"
+    },
+    "greeda.py": {
+      "sha256": "1671ea0936576a7611c7103449fbcac690074ded1e039199305f74c0de809f21"
+    },
+    "greeda_coordinate.py": {
+      "sha256": "803a2c2f9afe06990eb2aa5d6d00a9d97e39ea4c0d7dcee8f92664ab7e0d2be2"
+    },
+    "kwise.py": {
+      "sha256": "9538fc54596a2f3017736007510662c9f34eacde6dc4db1efdec26a38f183d44"
+    },
+    "kwise_coordinate.py": {
+      "sha256": "eb79785acc55920c903a024d8f38e816ff451f74d330003796b11cba90ee1ea5"
+    },
+    "kwise_rectangular.py": {
+      "sha256": "b4295c296c7d465159966fbe197424ce81240f29ef6dbcf3566ad298a616f33a"
+    },
+    "kwise_solver.py": {
+      "sha256": "8e23f3828b888f9c57b16c4e2d551057467e1afba795e884257401d92242f898"
+    },
+    "kwise_zero_view.py": {
+      "sha256": "5b5aa3dcc747b11eea42d098f5aaad95e51c1e3fce761bb952ea661cb2a44c8c"
+    },
+    "mpt.py": {
+      "sha256": "63da2da8f48b96d2f8348eeb951c0154594ad63575cbadb0506941243b9c94ed"
+    },
+    "mpt_coordinate.py": {
+      "sha256": "c701cf8c31ccf521729a73d734f27878bf9bb5b8c039a8b809710b8fde5783dc"
+    },
+    "nmgm.py": {
+      "sha256": "f345aa0f916546dade211f2e3baa6a8db1720d759fd9607b31c533dce87705f0"
+    },
+    "nmgm_solver.py": {
+      "sha256": "d9af1bcb00450d8a55c5254c967a23201e4450ade890e1b079bdf1df75e82eaf"
+    },
+    "tmm.py": {
+      "sha256": "54c98c98cae0e13c7ffcd466d519a11daed6dbaeaaea0e8deac9b6ecb622493d"
+    },
+    "tmm_fit.py": {
+      "sha256": "767334ca9dac9f3c899f9f7cda31e564416d0687cdbc8bd3ce7c252ed9271244"
+    },
+    "tmm_readout.py": {
+      "sha256": "50ebdd397272fb6b6909319315a2a66f53152d8a7c6aa7dd5f0506aaf95b3594"
+    },
+    "to_evaluator.py": {
+      "sha256": "6b857fa792b023ac6c8bf21929528671d219df5d59cd565d12dadaca3474e1c3"
+    }
+  }
+}

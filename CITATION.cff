@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Use this citation for the ORPGA software. Cite the datasets used in your experiments separately as described in docs/datasets.md."
+type: software
+title: "ORPGA — Opportunity-Aware Reversible Partition–Geometry Association for Multi-View Point Sets"
+authors:
+  - name: "ORPGA contributors"
+version: "1.0.0"
+license: GPL-3.0-only

@@ -1,0 +1,28 @@
+# Six initial partitions
+
+All paths in the table are relative to `orpga/_engine/`. Starts are generated and refined in order for each input. Duplicate starts are retained. The first start always uses affine CPD.
+
+| Start | Operation | Implementation | Basis and local adaptation |
+|---|---|---|---|
+| 1 | Run affine CPD on view pairs with at least three points per view. A partial assignment has private dummy options and keeps only posterior probabilities strictly above 0.5. Merge links by decreasing confidence subject to view exclusivity. | `initial_partitions._source_partition`, `affine_cpd.cpd_pair_native`, `_partial_assignment`, `_legal_edge_merge` | [CPD](https://arxiv.org/abs/0905.2635), [pycpd 2.0.0](https://github.com/siavashk/pycpd). The local subclass corrects the quadratic trace in the stopping objective and recomputes the change in that objective. The initial partition does not use CLEAR or copy pairwise affine maps into the shared state. |
+| 2 | Center each view independently and solve Euclidean linear assignments for each nonempty pair. Convert distances to exponentially decaying weights and produce a view-consistent partition. | `group_model.coordinate_initial`, `nmgm_core.lift` | Project coordinate assignment using SciPy and a local graph-lifting utility. Copying an output from a baseline is unnecessary. |
+| 3 | Construct triangle neighborhoods, match angle sequences, estimate a homography from candidate matches, filter and expand using neighborhood support. | `baseline_frontends.strong_frontend`, `strong_graph`, `triangle_scores_cached`, dynamic `topomatch` imports | Earlier group work on [dual supporting matching](https://doi.org/10.1016/j.aei.2025.103485) and its Strong extension. This path uses the cached cyclic-angle formula, geometric filtering and binary lifting. The estimated homography is inferred from points, not read from evaluation data. |
+| 4 | Use the coordinate-based normalized-similarity initializer. Initialize singletons and uniform positive block variables, use union maxima and retain the original repeated-partition stop. | `baseline_models.nmgm_predict`, `nmgm_core.full_flow` | [NMGM](https://doi.org/10.1016/j.patcog.2026.114748). This project implementation uses dense evidence, 200 continuous iterations, tolerance 1e-8 and outer/inner limits 20/30. Unsupported empty views or a dense estimate over 512 MiB give a singleton start. The external comparator uses a separate implementation. |
+| 5 | In each view, permute the point indices of members of the common base partition. Preserve each group's size and set of views. | `multistart.predict`, `baseline_frontends.greeda_frontend` | [GREEDA](https://github.com/vislearn/multi-matching-optimization) via pylibmgm 1.1.3 provides the base partition. The local permutation leaves the coordinate arrays, profiles and references in their original order. |
+| 6 | Start from that same base partition and draw the next set of per-view permutations from the same generator. | `multistart.predict` | Same GREEDA base. Both draws begin from the same base. No generator reset occurs between these starts. |
+
+## Shared computation and selection
+
+Each registered window receives the fixed solver seed 2026111831. NumPy's generator is created once per window. The graph matcher uses sequential graph order, the configured seed for the supported library setting, and GM and SWAP local search. A fixed seed does not guarantee identical third-party behavior across platforms.
+
+The project computes nine quantiles of within-view distances divided by the median positive distance. These coordinate profiles are computed before graph matching. The graph front end uses the bidirectional top-eight candidate support. During refinement the coordinate-profile score and the current geometric proximity rank up to 16 neighbors per other view. Acceptance uses the full joint objective.
+
+Unused points are completed with singleton groups. For a given partition, the solver compares identity transforms with a fitted affine initialization. At least three suitable correspondences and sufficient rank are needed for the fit. The affine seed uses OpenCV seed 20261021, threshold twice the estimated scale, 1,000 RANSAC iterations, confidence 0.99 and ten refinement iterations. With group membership fixed, changing the opportunity multiplier from one at conversion to two at target scoring adds a constant to both candidate scores. The chosen state is rescored under the common target.
+
+The singleton partition and identity maps form a zero-score option. The slot comparison and within-slot incumbent use the original 1e-9 improvement rules. Cross-slot replacement requires a full target improvement greater than 1e-8. The earlier incumbent is retained in a close tie. The selected state includes both the partition and its associated transforms. MP-T and the independent CPD + CLEAR comparator never supply starts.
+
+## Bundled Strong modules
+
+The third start uses the group's earlier Strong implementation. Its four modules live in `orpga/_engine/topomatch/`. They build the graph (`hybrid_graph_builder.py`), compare triangles (`triangle_similarity.py`), filter candidate links (`homography_filter.py`) and expand neighborhood support (`support_expand.py`). The [earlier DSM work](https://github.com/LANGZHIZHEN/Dual-Supporting-Matching) documents the lineage. Use the bundled revisions for this experiment.
+
+The standard installation check verifies the exact files and imports them from the extracted directory. A missing or modified module is an error. Restore the bundled files if the check fails. No external Strong installation is needed.

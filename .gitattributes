@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.csv -text
+orpga/_engine/topomatch/*.py -text
+baselines/*.py -text
+baselines/*.m -text

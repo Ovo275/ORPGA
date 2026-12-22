@@ -1,0 +1,6 @@
+ORPGA 1.0.0 — Opportunity-Aware Reversible Partition–Geometry Association for Multi-View Point Sets
+
+Project license: GPL-3.0-only. See LICENSE and THIRD_PARTY_NOTICES.md.
+The code includes the authors’ Strong initializer. Third-party terms remain applicable.
+Benchmark data are distributed separately and are outside this software license.
+See docs/datasets.md and docs/datasets.bib for data credits and references.
