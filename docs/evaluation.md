@@ -7,8 +7,8 @@ Run these commands from the project root. The evaluator uses only the Python sta
 | Task | Command or guide |
 |---|---|
 | Score all 3,653 windows with the dataset sampling weights | [Full panel](panel3653.md) |
-| Reproduce Table 3, Table A.4, Table A.5 and Figure 4 on 800 windows | [Controlled studies](controlled_study.md) |
-| Compute Tables 1, 2 and A.1–A.3 from scores for all eight methods | [External comparison tables](aggregation.md) |
+| Reproduce Table 4, Table S7, Table S8 and Figure 4 on 800 windows | [Controlled studies](controlled_study.md) |
+| Compute Tables 1–3 and S1–S6 from scores for all eight methods | [External comparison tables](aggregation.md) |
 
 To evaluate one prediction for an input with unlabeled 2D point coordinates, use:
 
