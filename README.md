@@ -55,9 +55,20 @@ python -B -m orpga panel --panel data/panel3653 --runs runs3653 --workers 4 --re
 python -B -m tools.verify3653 --panel data/panel3653 --runs runs3653 --out scores3653 --workers 4
 ```
 
-Open `scores3653/scores.csv` for the ORPGA summaries or `scores3653/per_window.csv` for individual windows. The [comparisons with other methods](docs/baselines.md) require their separate software and outputs.
+Open `scores3653/scores.csv` for the ORPGA summaries or `scores3653/per_window.csv` for individual windows.
 
-## 4. Reproduce Tables 3, A.4, A.5 and Figure 4 on 800 windows
+For the cross-method comparisons, [run the seven baselines](docs/baselines.md) and [aggregate per-window scores from all eight methods](docs/aggregation.md). The CSV filenames retain their original numbering.
+
+| Paper and supplement | Dataset or condition | Aggregation output |
+|---|---|---|
+| Table 1 and Table S1 | TAP-Vid-DAVIS | `table_1.csv` |
+| Table 2 and Table S2 | Oxford Affine and HPatches | `table_1.csv` |
+| Table 3 and Table S3 | CMU House and Hotel with clutter | `table_2.csv` |
+| Table S4 | Original CMU landmarks | `table_A1.csv` |
+| Table S5 | Missing CMU landmarks | `table_A2.csv` |
+| Table S6 | Repeated CMU perturbations | `table_A3.csv` |
+
+## 4. Reproduce Table 4, Tables S7–S8 and Figure 4 on 800 windows
 
 The 21 settings share six newly generated starts per window, including Strong.
 
@@ -72,10 +83,10 @@ python -B -m experiments.plot_sensitivity tables/table_a5.csv figures
 
 | Paper result | Generated file |
 |---|---|
-| Table 3 · Objective and refinement | `tables/table3.csv` |
-| Table A.4 · Component ablations | `tables/table_a4.csv` |
-| Table A.5 · Parameter sensitivity | `tables/table_a5.csv` |
-| Figure 4 · Sensitivity curves | `figures/Figure_4.pdf` and `figures/Figure_4.png` |
+| Table 4 · Objective and solver ablation | `tables/table3.csv` |
+| Table S7 · Component ablations | `tables/table_a4.csv` |
+| Table S8 · Parameter sensitivity | `tables/table_a5.csv` |
+| Figure 4 · Mean F1 and WOR from Table S8 | `figures/Figure_4.pdf` and `figures/Figure_4.png` |
 
 The three table files store scores as fractions. Multiply them by 100 for percentages. The `empty` column counts windows. To plot the [paper results](results/README.md) directly, use `python -B -m experiments.plot_sensitivity results/table_a5.csv paper_figures`.
 
