@@ -29,12 +29,12 @@ The default `--study all` shares repeated configurations across the following st
 
 | Paper result | Study option | Display rows | Output |
 |---|---|---:|---|
-| Table 3, objective and solver | `--study ablation` | 4 | `table3.csv` |
-| Table A.4, components | `--study components` | 8 | `table_a4.csv` |
-| Table A.5, sensitivity | `--study sensitivity` | 14 | `table_a5.csv` |
-| Figure 4 | Render Table A.5 | Two curves per axis | `Figure_4.pdf` and `Figure_4.png` |
+| Table 4, objective and solver | `--study ablation` | 4 | `table3.csv` |
+| Table S7, components | `--study components` | 8 | `table_a4.csv` |
+| Table S8, sensitivity | `--study sensitivity` | 14 | `table_a5.csv` |
+| Figure 4 | Render Table S8 | Two curves per axis | `Figure_4.pdf` and `Figure_4.png` |
 
-Table 3 and Table A.4 share the full method and the initial-selection result. Table A.5 has 13 distinct settings. The two default entries reuse the full method, and the zero structural weight reuses the corresponding component row. Across the three tables, 21 configurations produce 16,800 decisions and 100,800 evaluated starts.
+Table 4 and Table S7 share the full method and the initial-selection result. Table S8 has 13 distinct settings. The two default entries reuse the full method, and the zero structural weight reuses the corresponding component row. Across the three tables, 21 configurations produce 16,800 decisions and 100,800 evaluated starts.
 
 ## Read the settings
 
@@ -55,9 +55,9 @@ The zero-score alternative consists of all singletons and identity maps. The sol
 | `geometry` | Allow affine refinement with each start's partition fixed |
 | `monotone` | Allow affine updates and unions of view-disjoint groups only |
 
-The group-count cost with prior 0.7, affine Jacobian and affine regularizer with coefficient 0.2 remain active. Table A.4 reports six binary flags. The penalty flag refers to both terms scaled by kappa. A singleton attachment counts as a merge when the new block is exactly the union of two old blocks. Restrictions apply to the search trajectory. The final selection can still return the zero alternative.
+The group-count cost with prior 0.7, affine Jacobian and affine regularizer with coefficient 0.2 remain active. Table S7 reports six binary flags. The penalty flag refers to both terms scaled by kappa. A singleton attachment counts as a merge when the new block is exactly the union of two old blocks. Restrictions apply to the search trajectory. The final selection can still return the zero alternative.
 
-In Table A.5, the structural sweep varies `eta_w` from 0 to 0.30 in steps of 0.05 with kappa fixed at 0.50. The penalty sweep varies `kappa` from 0.25 to 1.00 in steps of 0.125 with eta_w fixed at 0.15. The opportunity and activity coefficients are twice and three times kappa, respectively. Figure 4 marks the shared default with a vertical dashed line and uses a common 0–100% scale. Drawing the figure requires Matplotlib.
+In Table S8, the structural sweep varies `eta_w` from 0 to 0.30 in steps of 0.05 with kappa fixed at 0.50. The penalty sweep varies `kappa` from 0.25 to 1.00 in steps of 0.125 with eta_w fixed at 0.15. The opportunity and activity coefficients are twice and three times kappa, respectively. Figure 4 marks the shared default with a vertical dashed line and uses a common 0–100% scale. Drawing the figure requires Matplotlib.
 
 ## Window selection and averaging
 
